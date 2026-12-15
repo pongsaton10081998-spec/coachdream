@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F14">
+<title>ใบสมัครเทรนออนไลน์ · Coach Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#F2F3F5;--ink:#111318;--mut:#5B6170;--line:#E3E5EA;--gold:#D4A21A;--goldt:#7A5C0C;--card:#fff;--blk:#0E0F14}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+.top{background:radial-gradient(80% 120% at 100% 0%,rgba(212,162,26,.28),transparent 60%),var(--blk);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 64px}
+.wrap{max-width:560px;margin:0 auto}
+.kick{font:700 11.5px/1 Inter,sans-serif;letter-spacing:.16em;color:#E7C65A}
+.top h1{margin:10px 0 4px;font-size:28px;line-height:1.2;font-weight:800}
+.top p{margin:0;color:#C9CCD3;font-size:14.5px}
+.prog{display:flex;align-items:center;gap:12px;margin-top:18px}
+.bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E7C65A,#D4A21A);transition:width .35s}
+.prog span{font:600 13px Inter,sans-serif;color:#E4E6EA;white-space:nowrap}
+main{padding:0 16px calc(120px + env(safe-area-inset-bottom));margin-top:-44px}
+.card{background:var(--card);border-radius:26px;padding:22px 20px;box-shadow:0 14px 40px rgba(14,15,20,.08)}
+.step{display:none;animation:in .3s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sn{font:700 12px Inter,sans-serif;letter-spacing:.12em;color:var(--goldt)}
+.step h2{margin:4px 0 2px;font-size:22px;line-height:1.3}
+.step .sub{margin:0 0 6px;color:var(--mut);font-size:14px}
+.f{margin-top:18px}
+.f>label,.f>.lb{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.f small{display:block;font-weight:500;font-size:13px;color:var(--mut);margin-top:2px}
+.req{color:#B3261E}
+input[type=text],input[type=number],textarea{width:100%;background:#F5F6F8;border:1.5px solid transparent;border-radius:14px;padding:13px 14px;font-size:16px;outline:none;transition:border-color .15s,background .15s}
+input::placeholder,textarea::placeholder{color:#7A7F8C}
+input:focus,textarea:focus{border-color:var(--ink);background:#fff}
+textarea{min-height:92px;resize:vertical}
+input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:relative}.unit input{padding-right:40px;padding-left:12px}.unit em{position:absolute;right:10px;font-size:13px!important;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;align-items:end}
+.grid .f{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;transition:all .15s}
+.chip:hover{border-color:#B9BDC6}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:14px 16px;cursor:pointer;transition:all .15s;width:100%}
+.opt b{display:block;font-size:15.5px}.opt span{display:block;font-size:13px;color:var(--mut)}
+.opt i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #C5C9D1;display:grid;place-items:center}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.on i{border-color:var(--ink);background:var(--ink)}
+.opt.on i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.rng{background:#F5F6F8;border-radius:16px;padding:14px 16px}
+.rng .t{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.rng .t b{font:700 26px Inter,sans-serif;color:var(--ink)}
+.rng input{width:100%;accent-color:var(--ink);margin:8px 0 2px;height:28px}
+.rng .h{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:20px;background:#F7F1DF;border-radius:16px;padding:14px;cursor:pointer;font-size:14.5px;color:#3D2F08}
+.agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ink)}
+.note{margin-top:18px;background:#F7F1DF;border-radius:16px;padding:14px;font-size:13.5px;color:#4A3A0A}
+.err{color:#B3261E;font-weight:600;font-size:14px;margin:14px 0 0;min-height:1em}
+.f.bad input,.f.bad textarea{border-color:#B3261E;background:#FFF6F5}
+.f.bad .chips .chip,.f.bad .opt{border-color:#E8B4AE}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(242,243,245,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(17,19,24,.06)}
+.foot .wrap{display:flex;gap:10px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16.5px;cursor:pointer;padding:0 8px 0 22px}
+.btn::after{content:"→";display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800}
+.btn.send::after{content:"✓"}
+.btn:disabled{opacity:.6;cursor:wait}
+.back{flex:none;width:54px;height:54px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.back[hidden]{display:none}
+.done{display:none;text-align:center;padding:30px 20px}
+.done .ok{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(212,162,26,.22)}
+.done h2{margin:0 0 6px;font-size:24px}
+.done p{color:#3D4250;margin:8px 0}
+.steps{display:flex;flex-direction:column;gap:10px;text-align:left;margin:20px 0}
+.steps div{display:flex;gap:12px;align-items:flex-start;background:#F5F6F8;border-radius:16px;padding:12px 14px;font-size:14.5px}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#F2C94C;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.line{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;background:#00873C;color:#fff;font-weight:700;text-decoration:none;font-size:16px;margin-top:6px}
+.small{font-size:13px;color:var(--mut)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.saved{font-size:12.5px;color:var(--mut);text-align:center;margin-top:12px}
+@media(min-width:700px){.top{padding-top:34px;padding-bottom:72px}.top h1{font-size:34px}.card{padding:30px 30px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="kick">COACH DREAM PROJECT</div>
+  <h1 id="h1">ใบสมัครเทรนออนไลน์</h1>
+  <p id="lead">กรอกครั้งเดียว ครบทั้งเรื่องการฝึกและอาหาร โค้ชใช้วางโปรแกรมเฉพาะคุณ</p>
+  <div class="prog" id="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+</div></header>
+<main><div class="wrap">
+  <form class="card" id="form" novalidate autocomplete="on">
+    <div id="steps"></div>
+    <label class="hp" aria-hidden="true">เว็บไซต์ <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="saved" id="saved"></div>
+  </form>
+  <div class="card done" id="done" tabindex="-1"></div>
+</div></main>
+<div class="foot" id="foot"><div class="wrap">
+  <button type="button" class="back" id="prev" aria-label="ย้อนกลับ" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111318" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" class="btn" id="next">ถัดไป</button>
+</div></div>
+<script>
+/* ═══ ตั้งค่า: ใส่ลิงก์ Web app ของ Apps Script "ระบบเทรนออนไลน์ Coach Dream" (ลงท้ายด้วย /exec) ═══ */
+var API_URL = 'https://script.google.com/macros/s/AKfycbzLY7oFRYb3Im2AIcTrmqhOuUdhCZqnsgkMkMzUxbgq5gdAP0nzQH7pt3tjXzFw9-5r/exec';
+var LINE_ID = '@262hshjd';
+var FORM = 'all';
+
+var Q = new URLSearchParams(location.search); if (Q.get('api')) API_URL = Q.get('api');
+var SCHEMA = {
+ all: { fn:'submitAll', send:'ส่งใบสมัคร', steps:[
+  {t:'ข้อมูลพื้นฐาน', s:'โค้ชใช้ข้อมูลนี้วางโปรแกรมและแผนอาหารที่เหมาะกับคุณ', f:[
+    {k:'name',l:'ชื่อ-นามสกุล',type:'text',req:1,ac:'name'},
+    {k:'nick',l:'ชื่อเล่น',type:'text',req:1,ac:'nickname'},
+    {k:'sex',l:'เพศ',type:'chips',o:['หญิง','ชาย','ไม่ระบุ']},
+    {row:[{k:'age',l:'อายุ',type:'num',u:'ปี',min:15,max:80},{k:'weight',l:'น้ำหนัก',type:'num',u:'กก.',step:.1,min:30,max:200},{k:'height',l:'ส่วนสูง',type:'num',u:'ซม.',min:130,max:210}]}]},
+  {t:'เป้าหมาย', s:'อยากได้อะไรจากการเทรน 12 สัปดาห์นี้', f:[
+    {k:'goal',l:'เป้าหมายหลัก',type:'opts',o:[['Lean · ลดไขมัน กระชับหุ่น','ลดไขมัน เห็นสัดส่วนชัดขึ้น'],['Lift · สร้างกล้ามเนื้อ','เพิ่มกล้าม เพิ่มความแข็งแรง'],['Sport · เสริมกีฬาที่เล่น','วิ่ง ฟุตบอล แบด ฯลฯ'],['สุขภาพทั่วไป','ฟิตขึ้น ปวดเมื่อยน้อยลง']]},
+    {k:'target',l:'อยากได้ผลอะไรเป็นตัวเลข',h:'เช่น รอบเอวลด 4 ซม. · ดึงข้อได้ 5 ครั้ง',type:'text'}]},
+  {t:'การฝึก', s:'เล่าให้โค้ชรู้ว่าเริ่มจากตรงไหน', f:[
+    {k:'exp',l:'เคยเล่นเวทมานานแค่ไหน',type:'chips',o:['ไม่เคยเล่น','น้อยกว่า 6 เดือน','6 เดือน – 2 ปี','มากกว่า 2 ปี']},
+    {k:'equip',l:'เล่นที่ไหน มีอุปกรณ์อะไร',type:'opts',o:[['ยิม อุปกรณ์ครบ',''],['บ้าน มีดัมเบล / ยางยืด',''],['บ้าน ไม่มีอุปกรณ์','']]},
+    {k:'days',l:'เล่นได้กี่วันต่อสัปดาห์',type:'chips',o:['1','2','3','4','5','6'],sfx:' วัน'},
+    {k:'train',l:'เล่นเวทช่วงไหน และกินอะไรก่อน/หลังเล่น',h:'ถ้ายังไม่เคยเล่น เว้นว่างได้',type:'text'}]},
+  {t:'สุขภาพ', s:'ข้อมูลนี้เห็นเฉพาะโค้ช ถ้าไม่มี เว้นว่างได้', f:[
+    {k:'disease',l:'โรคประจำตัว',h:'เช่น เบาหวาน ความดัน ไขมันในเลือดสูง โรคไต โรคกระเพาะ ไทรอยด์',type:'text'},
+    {k:'meds',l:'ยาหรือการรักษาที่ทำอยู่ประจำ',type:'text'},
+    {k:'injury',l:'อาการเจ็บ หรือเคยบาดเจ็บตรงไหน',h:'เช่น เคยเจ็บเข่าขวา ปวดหลังล่างเวลานั่งนาน',type:'area'},
+    {k:'allergy',l:'แพ้อาหาร หรือกินแล้วมีอาการไหม',h:'เช่น อาหารทะเล ถั่ว นมวัว แป้งสาลี',type:'text'},
+    {k:'preg',l:'ตั้งครรภ์ หรือให้นมบุตรอยู่ไหม',type:'chips',o:['ไม่','ตั้งครรภ์','ให้นมบุตร','ไม่เกี่ยว (ผู้ชาย)'],val:{'ไม่เกี่ยว (ผู้ชาย)':'ไม่เกี่ยว'}},
+    {k:'ed',l:'เคยมีปัญหาเรื่องการกินไหม',h:'เช่น อดอาหารหนัก กินไม่หยุดแล้วรู้สึกผิด · โค้ชเก็บเป็นความลับ',type:'chips',o:['ไม่เคย','เคย','กำลังรักษา','ไม่สะดวกตอบ']}]},
+  {t:'การกินตอนนี้', s:'เล่าแบบวันปกติ ไม่ต้องเป๊ะ', f:[
+    {k:'style',l:'กินแบบไหน',type:'chips',o:['ทั่วไป','มังสวิรัติ (กินไข่/นม)','วีแกน','ฮาลาล','เจ','อื่นๆ (บอกในข้อถัดไป)']},
+    {k:'avoid',l:'อาหารที่ไม่กินเด็ดขาด หรือไม่ชอบ',type:'text'},
+    {k:'like',l:'อาหารที่ชอบมาก กินบ่อย หรือเลิกไม่ได้',type:'text'},
+    {row:[{k:'meals',l:'กินวันละ',type:'num',u:'มื้อ',min:1,max:8},{k:'water',l:'น้ำเปล่า',type:'num',u:'แก้ว/วัน',min:0,max:30}]},
+    {k:'mealtime',l:'มื้อต่างๆ ประมาณกี่โมง',h:'เช่น 8:00 · 12:30 · 19:00',type:'text'},
+    {k:'day',l:'เล่าอาหาร 1 วันปกติ ตั้งแต่ตื่นจนนอน',h:'เช่น เช้า กาแฟเย็น + ขนมปัง · เที่ยง กะเพราไก่ไข่ดาว · เย็น ส้มตำ ไก่ย่าง ข้าวเหนียว',type:'area'},
+    {row:[{k:'sweet',l:'เครื่องดื่มหวาน',type:'num',u:'แก้ว/วัน',min:0,max:20},{k:'alcohol',l:'แอลกอฮอล์',h:'ครั้ง/สัปดาห์ และปริมาณ',type:'text'}]}]},
+  {t:'ชีวิตประจำวัน', s:'ช่วยให้โค้ชวางแผนที่ทำได้จริงกับตารางชีวิตคุณ', f:[
+    {k:'source',l:'ส่วนใหญ่ได้อาหารจากไหน',type:'chips',o:['ทำเองเป็นหลัก','ซื้อกินเป็นหลัก','สั่งเดลิเวอรีเป็นหลัก','ผสมกัน']},
+    {k:'where',l:'ถ้าซื้อ ซื้อจากที่ไหนบ่อย',h:'เช่น ร้านตามสั่ง ศูนย์อาหาร ร้านสะดวกซื้อ',type:'text'},
+    {row:[{k:'budget',l:'งบอาหาร',type:'num',u:'บาท/วัน',min:0,max:5000},{k:'sleeptime',l:'นอน–ตื่น',h:'เช่น 23:30–6:30',type:'text'}]},
+    {k:'sleepq',l:'คุณภาพการนอน',type:'range',lo:'1 แย่มาก',hi:'10 ดีมาก'},
+    {k:'activity',l:'ชีวิตประจำวันขยับตัวมากแค่ไหน',h:'ไม่นับเวลาเล่นเวท',type:'chips',o:['นั่งทั้งวัน','เดินบ้าง','ยืนเดินทั้งวัน','ใช้แรงหนัก']}]},
+  {t:'ประวัติและความพร้อม', s:'ข้อสุดท้ายแล้ว', f:[
+    {k:'diet',l:'เคยลดน้ำหนักหรือคุมอาหารแบบไหน ได้ผลไหม ทำไมเลิก',h:'เช่น IF คีโต นับแคลอรี่ งดแป้งเย็น',type:'area'},
+    {k:'supp',l:'อาหารเสริมที่ใช้อยู่',h:'เช่น เวย์โปรตีน ครีเอทีน วิตามิน ยาลดน้ำหนัก',type:'text'},
+    {k:'help',l:'อยากให้โค้ชช่วยเรื่องอาหารแค่ไหน',type:'opts',o:[['แนะนำหลักการกินง่ายๆ',''],['ให้ตัวเลขแคลอรี่และโปรตีนต่อวัน',''],['ให้ตัวเลข + ส่งรูปอาหารให้โค้ชดูบ้าง','']]},
+    {k:'ready',l:'พร้อมปรับการกินแค่ไหน',type:'range',lo:'1 ยังไม่พร้อม',hi:'10 พร้อมมาก'},
+    {k:'hard',l:'อะไรยากที่สุดเรื่องการกินสำหรับคุณ',type:'text'},
+    {k:'note',l:'อยากบอกอะไรโค้ชเพิ่ม',type:'area'},
+    {type:'note',l:'ถ้ามีโรคประจำตัว กินยาประจำ ตั้งครรภ์ ให้นมบุตร หรือเคยมีปัญหาเรื่องการกิน โค้ชจะแนะนำเฉพาะหลักการทั่วไป และขอให้ปรึกษาแพทย์หรือนักกำหนดอาหารก่อนตั้งตัวเลขแคลอรี่ เพื่อความปลอดภัยของคุณ'},
+    {k:'_agree',type:'agree',l:'ข้อมูลเป็นความจริง และถ้ามีโรคประจำตัว ฉันได้ปรึกษาแพทย์ก่อนเริ่มออกกำลังกายแล้ว',req:1}]}
+ ]},
+ apply: { fn:'submitApply', send:'ส่งใบสมัคร', steps:[
+  {t:'ข้อมูลพื้นฐาน', s:'โค้ชใช้ข้อมูลนี้วางโปรแกรมที่เหมาะกับคุณ', f:[
+    {k:'name',l:'ชื่อ-นามสกุล',type:'text',req:1,ac:'name'},
+    {k:'nick',l:'ชื่อเล่น',type:'text',req:1,ac:'nickname'},
+    {k:'sex',l:'เพศ',type:'chips',o:['หญิง','ชาย','ไม่ระบุ']},
+    {row:[{k:'age',l:'อายุ',type:'num',u:'ปี',min:15,max:80},{k:'weight',l:'น้ำหนัก',type:'num',u:'กก.',step:.1,min:30,max:200},{k:'height',l:'ส่วนสูง',type:'num',u:'ซม.',min:130,max:210}]}]},
+  {t:'เป้าหมาย', s:'อยากได้อะไรจากการเทรน 12 สัปดาห์นี้', f:[
+    {k:'goal',l:'เป้าหมายหลัก',type:'opts',o:[['Lean · ลดไขมัน กระชับหุ่น','ลดไขมัน เห็นสัดส่วนชัดขึ้น'],['Lift · สร้างกล้ามเนื้อ','เพิ่มกล้าม เพิ่มความแข็งแรง'],['Sport · เสริมกีฬาที่เล่น','วิ่ง ฟุตบอล แบด ฯลฯ'],['สุขภาพทั่วไป','ฟิตขึ้น ปวดเมื่อยน้อยลง']]},
+    {k:'target',l:'อยากได้ผลอะไรเป็นตัวเลข',h:'เช่น รอบเอวลด 4 ซม. · ดึงข้อได้ 5 ครั้ง',type:'text'}]},
+  {t:'การฝึก', s:'เล่าให้โค้ชรู้ว่าเริ่มจากตรงไหน', f:[
+    {k:'exp',l:'เคยเล่นเวทมานานแค่ไหน',type:'chips',o:['ไม่เคยเล่น','น้อยกว่า 6 เดือน','6 เดือน – 2 ปี','มากกว่า 2 ปี']},
+    {k:'equip',l:'เล่นที่ไหน มีอุปกรณ์อะไร',type:'opts',o:[['ยิม อุปกรณ์ครบ',''],['บ้าน มีดัมเบล / ยางยืด',''],['บ้าน ไม่มีอุปกรณ์','']]},
+    {k:'days',l:'เล่นได้กี่วันต่อสัปดาห์',type:'chips',o:['1','2','3','4','5','6'],sfx:' วัน'}]},
+  {t:'สุขภาพ', s:'ข้อมูลนี้เห็นเฉพาะโค้ช', f:[
+    {k:'health',l:'โรคประจำตัว หรือยาที่ใช้อยู่',h:'ถ้าไม่มี เว้นว่างได้',type:'area'},
+    {k:'injury',l:'อาการเจ็บ หรือเคยบาดเจ็บตรงไหน',h:'เช่น เคยเจ็บเข่าขวา ปวดหลังล่างเวลานั่งนาน',type:'area'},
+    {k:'note',l:'อยากบอกอะไรโค้ชเพิ่ม',type:'area'},
+    {k:'_agree',type:'agree',l:'ข้อมูลเป็นความจริง และถ้ามีโรคประจำตัว ฉันได้ปรึกษาแพทย์ก่อนเริ่มออกกำลังกายแล้ว',req:1}]}
+ ]},
+ food: { fn:'submitFood', send:'ส่งแบบสอบถาม', steps:[
+  {t:'สุขภาพและข้อจำกัด', s:'ตอบตามจริง ไม่มีถูกหรือผิด ข้อไหนไม่แน่ใจเว้นว่างได้', f:[
+    {k:'nick',l:'ชื่อเล่น',h:'ใช้ชื่อเดียวกับที่กรอกในใบสมัคร',type:'text',req:1},
+    {k:'allergy',l:'แพ้อาหาร หรือกินแล้วมีอาการไหม',h:'เช่น อาหารทะเล ถั่ว นมวัว แป้งสาลี · ไม่มีพิมพ์ "ไม่มี"',type:'text'},
+    {k:'disease',l:'โรคประจำตัว',h:'เช่น เบาหวาน ความดัน ไขมันในเลือดสูง โรคไต โรคกระเพาะ ไทรอยด์',type:'text'},
+    {k:'meds',l:'ยาหรือการรักษาที่ทำอยู่ประจำ',type:'text'},
+    {k:'preg',l:'ตั้งครรภ์ หรือให้นมบุตรอยู่ไหม',type:'chips',o:['ไม่','ตั้งครรภ์','ให้นมบุตร','ไม่เกี่ยว (ผู้ชาย)'],val:{'ไม่เกี่ยว (ผู้ชาย)':'ไม่เกี่ยว'}},
+    {k:'ed',l:'เคยมีปัญหาเรื่องการกินไหม',h:'เช่น อดอาหารหนัก กินไม่หยุดแล้วรู้สึกผิด · โค้ชเก็บเป็นความลับ',type:'chips',o:['ไม่เคย','เคย','กำลังรักษา','ไม่สะดวกตอบ']}]},
+  {t:'ความชอบและข้อห้าม', s:'โค้ชจะวางแผนจากอาหารที่คุณกินได้จริง', f:[
+    {k:'style',l:'กินแบบไหน',type:'chips',o:['ทั่วไป','มังสวิรัติ (กินไข่/นม)','วีแกน','ฮาลาล','เจ','อื่นๆ (บอกในข้อถัดไป)']},
+    {k:'avoid',l:'อาหารที่ไม่กินเด็ดขาด หรือไม่ชอบ',type:'text'},
+    {k:'like',l:'อาหารที่ชอบมาก กินบ่อย หรือเลิกไม่ได้',type:'text'}]},
+  {t:'การกินตอนนี้', s:'เล่าแบบวันปกติ ไม่ต้องเป๊ะ', f:[
+    {row:[{k:'meals',l:'กินวันละ',type:'num',u:'มื้อ',min:1,max:8},{k:'water',l:'น้ำเปล่า',type:'num',u:'แก้ว/วัน',min:0,max:30}]},
+    {k:'mealtime',l:'มื้อต่างๆ ประมาณกี่โมง',h:'เช่น 8:00 · 12:30 · 19:00',type:'text'},
+    {k:'day',l:'เล่าอาหาร 1 วันปกติ ตั้งแต่ตื่นจนนอน',h:'เช่น เช้า กาแฟเย็น + ขนมปัง · เที่ยง กะเพราไก่ไข่ดาว · เย็น ส้มตำ ไก่ย่าง ข้าวเหนียว',type:'area'},
+    {row:[{k:'sweet',l:'เครื่องดื่มหวาน',type:'num',u:'แก้ว/วัน',min:0,max:20},{k:'alcohol',l:'แอลกอฮอล์',h:'ครั้ง/สัปดาห์ และปริมาณ',type:'text'}]}]},
+  {t:'ชีวิตประจำวัน', s:'ช่วยให้โค้ชวางแผนที่ทำได้จริงกับตารางชีวิตคุณ', f:[
+    {k:'source',l:'ส่วนใหญ่ได้อาหารจากไหน',type:'chips',o:['ทำเองเป็นหลัก','ซื้อกินเป็นหลัก','สั่งเดลิเวอรีเป็นหลัก','ผสมกัน']},
+    {k:'where',l:'ถ้าซื้อ ซื้อจากที่ไหนบ่อย',h:'เช่น ร้านตามสั่ง ศูนย์อาหาร ร้านสะดวกซื้อ',type:'text'},
+    {row:[{k:'budget',l:'งบอาหาร',type:'num',u:'บาท/วัน',min:0,max:5000},{k:'sleeptime',l:'นอน–ตื่น',h:'เช่น 23:30–6:30',type:'text'}]},
+    {k:'sleepq',l:'คุณภาพการนอน',type:'range',lo:'1 แย่มาก',hi:'10 ดีมาก'},
+    {k:'train',l:'เล่นเวทช่วงไหน และกินอะไรก่อน/หลังเล่น',type:'text'},
+    {k:'activity',l:'ชีวิตประจำวันขยับตัวมากแค่ไหน',h:'ไม่นับเวลาเล่นเวท',type:'chips',o:['นั่งทั้งวัน','เดินบ้าง','ยืนเดินทั้งวัน','ใช้แรงหนัก']}]},
+  {t:'ประวัติที่ผ่านมา', s:'เคยลองอะไรมาแล้วบ้าง', f:[
+    {k:'diet',l:'เคยลดน้ำหนักหรือคุมอาหารแบบไหน ได้ผลไหม ทำไมเลิก',h:'เช่น IF คีโต นับแคลอรี่ งดแป้งเย็น',type:'area'},
+    {k:'supp',l:'อาหารเสริมที่ใช้อยู่',h:'เช่น เวย์โปรตีน ครีเอทีน วิตามิน ยาลดน้ำหนัก',type:'text'}]},
+  {t:'เป้าหมายและความพร้อม', s:'ข้อสุดท้ายแล้ว', f:[
+    {k:'help',l:'อยากให้โค้ชช่วยเรื่องอาหารแค่ไหน',type:'opts',o:[['แนะนำหลักการกินง่ายๆ',''],['ให้ตัวเลขแคลอรี่และโปรตีนต่อวัน',''],['ให้ตัวเลข + ส่งรูปอาหารให้โค้ชดูบ้าง','']]},
+    {k:'ready',l:'พร้อมปรับการกินแค่ไหน',type:'range',lo:'1 ยังไม่พร้อม',hi:'10 พร้อมมาก'},
+    {k:'hard',l:'อะไรยากที่สุดเรื่องการกินสำหรับคุณ',type:'text'},
+    {k:'note',l:'อยากบอกโค้ชเพิ่ม',type:'area'},
+    {type:'note',l:'ถ้ามีโรคประจำตัว กินยาประจำ ตั้งครรภ์ ให้นมบุตร หรือเคยมีปัญหาเรื่องการกิน โค้ชจะแนะนำเฉพาะหลักการทั่วไป และขอให้ปรึกษาแพทย์หรือนักกำหนดอาหารก่อนตั้งตัวเลขแคลอรี่ เพื่อความปลอดภัยของคุณ'}]}
+ ]}
+};
+var SC = SCHEMA[FORM], KEY = 'cd-form-' + FORM, D = {}, CUR = 0;
+try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { D = {}; }
+try { if (FORM === 'food' && !D.nick) { var n = localStorage.getItem('cd-nick'); if (n) D.nick = n; } } catch (e) {}
+function $(id){ return document.getElementById(id); }
+function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+function save(){ $('err').textContent=''; try { localStorage.setItem(KEY, JSON.stringify(D)); $('saved').textContent='บันทึกคำตอบไว้ในเครื่องแล้ว ปิดแล้วกลับมาทำต่อได้'; } catch(e){} }
+function field(fd){
+  var w=el('div','f'); if(fd.k) w.dataset.k=fd.k;
+  if(fd.type==='note'){ w.className='note'; w.textContent=fd.l; return w; }
+  if(fd.type==='agree'){ var a=el('label','agree'); var c=el('input'); c.type='checkbox'; c.checked=!!D[fd.k]; c.onchange=function(){ D[fd.k]=c.checked; save(); w.classList.remove('bad'); }; a.appendChild(c); a.appendChild(el('span',null,fd.l)); w.appendChild(a); return w; }
+  var id='f_'+fd.k, lb=el(fd.type==='chips'||fd.type==='opts'||fd.type==='range'?'div':'label',fd.type==='chips'||fd.type==='opts'||fd.type==='range'?'lb':null);
+  if(lb.tagName==='LABEL') lb.htmlFor=id;
+  lb.appendChild(document.createTextNode(fd.l)); if(fd.req){ var r=el('span','req',' *'); r.setAttribute('aria-hidden','true'); lb.appendChild(r); }
+  if(fd.h) lb.appendChild(el('small',null,fd.h));
+  if(fd.type!=='range') w.appendChild(lb);
+  if(fd.type==='text'||fd.type==='num'){
+    var i=el('input'); i.id=id; i.name=fd.k; i.type=fd.type==='num'?'number':'text'; if(fd.ac) i.autocomplete=fd.ac;
+    if(fd.type==='num'){ i.inputMode=fd.step?'decimal':'numeric'; if(fd.step) i.step=fd.step; if(fd.min!=null) i.min=fd.min; if(fd.max!=null) i.max=fd.max; }
+    if(fd.req) i.required=true; i.value=D[fd.k]||''; i.oninput=function(){ D[fd.k]=i.value; save(); w.classList.remove('bad'); };
+    if(fd.u){ var u=el('div','unit'); u.appendChild(i); u.appendChild(el('em',null,fd.u)); w.appendChild(u); } else w.appendChild(i);
+  } else if(fd.type==='area'){
+    var t=el('textarea'); t.id=id; t.name=fd.k; t.value=D[fd.k]||''; t.oninput=function(){ D[fd.k]=t.value; save(); }; w.appendChild(t);
+  } else if(fd.type==='chips'){
+    var cs=el('div','chips'); cs.setAttribute('role','radiogroup'); cs.setAttribute('aria-label',fd.l);
+    fd.o.forEach(function(o){ var v=(fd.val&&fd.val[o])||o; var b=el('button','chip'+(D[fd.k]===v?' on':''),o+(fd.sfx||'')); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',D[fd.k]===v?'true':'false');
+      b.onclick=function(){ D[fd.k]=(D[fd.k]===v?'':v); save(); w.classList.remove('bad'); cs.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); if(D[fd.k]){ b.classList.add('on'); b.setAttribute('aria-checked','true'); } };
+      cs.appendChild(b); }); w.appendChild(cs);
+  } else if(fd.type==='opts'){
+    var os=el('div','opts'); os.setAttribute('role','radiogroup'); os.setAttribute('aria-label',fd.l);
+    fd.o.forEach(function(o){ var b=el('button','opt'+(D[fd.k]===o[0]?' on':'')); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',D[fd.k]===o[0]?'true':'false'); b.appendChild(el('i'));
+      var tx=el('div'); tx.appendChild(el('b',null,o[0])); if(o[1]) tx.appendChild(el('span',null,o[1])); b.appendChild(tx);
+      b.onclick=function(){ D[fd.k]=o[0]; save(); w.classList.remove('bad'); os.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); b.classList.add('on'); b.setAttribute('aria-checked','true'); };
+      os.appendChild(b); }); w.appendChild(os);
+  } else if(fd.type==='range'){
+    var g=el('div','rng'); var tt=el('div','t'); var lab=el('label',null,fd.l); lab.htmlFor=id; tt.appendChild(lab); var o=el('b',null,D[fd.k]||'5'); tt.appendChild(o); g.appendChild(tt);
+    var rg=el('input'); rg.type='range'; rg.id=id; rg.min=1; rg.max=10; rg.value=D[fd.k]||5; if(!D[fd.k]) D[fd.k]='5';
+    rg.oninput=function(){ o.textContent=rg.value; D[fd.k]=rg.value; save(); }; g.appendChild(rg);
+    var hh=el('div','h'); hh.appendChild(el('span',null,fd.lo)); hh.appendChild(el('span',null,fd.hi)); g.appendChild(hh); w.appendChild(g);
+  }
+  return w;
+}
+function build(){
+  var box=$('steps'); box.textContent='';
+  SC.steps.forEach(function(st,i){
+    var s=el('section','step'); s.setAttribute('aria-labelledby','st'+i);
+    s.appendChild(el('div','sn','ขั้นที่ '+(i+1)+' จาก '+SC.steps.length)); var h=el('h2',null,st.t); h.id='st'+i; h.tabIndex=-1; s.appendChild(h); if(st.s) s.appendChild(el('p','sub',st.s));
+    st.f.forEach(function(fd){ if(fd.row){ var g=el('div','grid f'); fd.row.forEach(function(x){ g.appendChild(field(x)); }); s.appendChild(g); } else s.appendChild(field(fd)); });
+    box.appendChild(s);
+  });
+}
+function show(i,focus){
+  CUR=i; var ss=document.querySelectorAll('.step'); ss.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+  $('pbar').style.width=((i+1)/SC.steps.length*100)+'%'; $('ptxt').textContent=(i+1)+' / '+SC.steps.length;
+  $('prev').hidden=i===0; var last=i===SC.steps.length-1; $('next').textContent=last?SC.send:'ถัดไป'; $('next').classList.toggle('send',last);
+  $('err').textContent=''; if(focus){ window.scrollTo({top:0,behavior:'smooth'}); var h=$('st'+i); if(h) setTimeout(function(){ h.focus({preventScroll:true}); },250); }
+}
+function check(i){
+  var bad=null;
+  SC.steps[i].f.forEach(function(fd){ (fd.row||[fd]).forEach(function(x){ if(!x.req) return; var v=D[x.k]; var ok=x.type==='agree'?!!v:String(v||'').trim()!=='';
+    var w=document.querySelector('.step.on .f[data-k="'+x.k+'"]'); if(w) w.classList.toggle('bad',!ok); if(!ok&&!bad) bad=x; }); });
+  if(bad){ $('err').textContent=bad.type==='agree'?'กรุณาติ๊กยืนยันก่อนส่ง':'กรุณากรอก "'+bad.l+'"'; var e=document.querySelector('.f.bad input,.f.bad textarea'); if(e) e.focus(); return false; }
+  return true;
+}
+function submit(){
+  var btn=$('next'); btn.disabled=true; btn.textContent='กำลังส่ง...';
+  var d={}; Object.keys(D).forEach(function(k){ if(k.charAt(0)!=='_') d[k]=D[k]; });
+  var hp=document.querySelector('[name=website]'); if(hp&&hp.value) d.website=hp.value;
+  if(!API_URL||API_URL.indexOf('__')===0){ fail('ระบบยังไม่ได้ตั้งค่าลิงก์ ทักโค้ชใน LINE '+LINE_ID+' ได้เลยครับ'); return; }
+  fetch(API_URL,{method:'POST',body:JSON.stringify({fn:SC.fn,args:[d]})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(!j.ok) throw new Error(j.error||'ส่งไม่สำเร็จ'); done(d); })
+    .catch(function(e){ fail('ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง'+(e&&e.message&&e.message.indexOf('Failed')<0?' ('+e.message+')':'')); });
+  function fail(m){ btn.disabled=false; btn.textContent=SC.send; $('err').textContent=m; }
+}
+function done(d){
+  try { localStorage.removeItem(KEY); if(d.nick) localStorage.setItem('cd-nick',d.nick); } catch(e){}
+  $('form').style.display='none'; $('foot').style.display='none'; $('prog').style.visibility='hidden';
+  var b=$('done'); b.style.display='block';
+  var ok=el('div','ok'); ok.innerHTML='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; b.appendChild(ok);
+  var line='https://line.me/R/oaMessage/'+LINE_ID+'/?'+encodeURIComponent('สมัครแล้ว');
+  if(FORM==='apply'||FORM==='all'){
+    b.appendChild(el('h2',null,'ส่งใบสมัครแล้ว'));
+    b.appendChild(el('p',null,'ขอบคุณครับ คุณ'+(d.nick||'')+' ขั้นต่อไปมีแค่นี้'));
+    var st=el('div','steps'); [['ส่งคำว่า "สมัครแล้ว" ใน LINE '+LINE_ID],[FORM==='all'?'รับคู่มือถ่ายคลิป 5 ท่า ภายใน 24 ชั่วโมง':'รับคู่มือถ่ายคลิป 5 ท่า และแบบสอบถามอาหาร ภายใน 24 ชั่วโมง'],['โค้ชดูคลิปแล้วแจ้งผลกับวิธีชำระเงิน · ยังไม่ต้องโอนตอนนี้']].forEach(function(x,i){ var r=el('div'); r.appendChild(el('b',null,String(i+1))); r.appendChild(el('span',null,x[0])); st.appendChild(r); }); b.appendChild(st);
+    var a=el('a','line','เปิด LINE แล้วส่ง "สมัครแล้ว"'); a.href=line; b.appendChild(a);
+  } else {
+    b.appendChild(el('h2',null,'ส่งแบบสอบถามแล้ว'));
+    b.appendChild(el('p',null,'ขอบคุณครับ โค้ชจะใช้คำตอบนี้วางคำแนะนำอาหาร และใส่ไว้ในแอปของคุณภายใน 24 ชั่วโมง'));
+    var a2=el('a','line','กลับไป LINE '+LINE_ID); a2.href='https://line.me/R/ti/p/'+LINE_ID; b.appendChild(a2);
+  }
+  b.appendChild(el('p','small','LINE ID: '+LINE_ID));
+  window.scrollTo(0,0); b.focus();
+}
+$('next').onclick=function(){ if(!check(CUR)) return; if(CUR<SC.steps.length-1) show(CUR+1,true); else submit(); };
+$('prev').onclick=function(){ if(CUR>0) show(CUR-1,true); };
+$('form').addEventListener('submit',function(e){ e.preventDefault(); $('next').click(); });
+$('form').addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){ e.preventDefault(); $('next').click(); } });
+build(); show(0,false); if(Object.keys(D).length>1) $('saved').textContent='มีคำตอบที่กรอกค้างไว้ ทำต่อได้เลย';
+</script>
+</body>
+</html>
