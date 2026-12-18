@@ -227,10 +227,12 @@ app.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches
 app.addEventListener('mouseenter',()=>clearInterval(timer));app.addEventListener('mouseleave',restart);
 addEventListener('resize',layout);
 go(0);
+if(/\bLine\//i.test(navigator.userAgent)) document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[target=_blank]');if(a)a.removeAttribute('target');},true);
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.b1,.b2,.cta,.ctl button');if(!b)return;const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height),d=document.createElement('span');d.className='rp';d.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650);if(navigator.vibrate)try{navigator.vibrate(6)}catch(x){}},{passive:true});
 const zm=document.getElementById('zoom');
 bgs.addEventListener('click',e=>{const im=e.target.closest('.st');if(!im)return;zm.querySelector('img').src=im.src;zm.classList.add('on');clearInterval(timer);});
 zm.addEventListener('click',()=>{zm.classList.remove('on');restart();});
+addEventListener('pageshow',()=>{zm.classList.remove('on');restart();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&zm.classList.contains('on')){zm.classList.remove('on');restart();}});
 setTimeout(()=>{const h=document.getElementById('hint');if(h)h.remove();},6000);
 </script>

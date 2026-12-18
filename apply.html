@@ -281,10 +281,11 @@ function submit(){
   var d={}; Object.keys(D).forEach(function(k){ if(k.charAt(0)!=='_') d[k]=D[k]; });
   var hp=document.querySelector('[name=website]'); if(hp&&hp.value) d.website=hp.value;
   if(!API_URL||API_URL.indexOf('__')===0){ fail('ระบบยังไม่ได้ตั้งค่าลิงก์ ทักโค้ชใน LINE '+LINE_ID+' ได้เลยครับ'); return; }
-  fetch(API_URL,{method:'POST',body:JSON.stringify({fn:SC.fn,args:[d]})})
-    .then(function(r){ return r.json(); })
+  var ac=('AbortController' in window)?new AbortController():null, to=setTimeout(function(){ if(ac) ac.abort(); },25000);
+  fetch(API_URL,{method:'POST',body:JSON.stringify({fn:SC.fn,args:[d]}),signal:ac?ac.signal:undefined})
+    .then(function(r){ clearTimeout(to); return r.json(); })
     .then(function(j){ if(!j.ok) throw new Error(j.error||'ส่งไม่สำเร็จ'); done(d); })
-    .catch(function(e){ fail('ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง'+(e&&e.message&&e.message.indexOf('Failed')<0?' ('+e.message+')':'')); });
+    .catch(function(e){ clearTimeout(to); if(e&&e.name==='AbortError'){ fail('สัญญาณช้า ส่งไม่ทัน ลองกดส่งอีกครั้ง ข้อมูลที่กรอกยังอยู่ครบ'); return; } fail('ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง'+(e&&e.message&&e.message.indexOf('Failed')<0?' ('+e.message+')':'')); });
   function fail(m){ btn.disabled=false; btn.textContent=SC.send; $('err').textContent=m; }
 }
 function done(d){
