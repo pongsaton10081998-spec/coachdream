@@ -418,9 +418,9 @@ details p{color:var(--muted)}
 /* popup / bottom sheet */
 .ov{position:fixed;inset:0;z-index:80;background:rgba(10,11,15,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
 .ov.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:81;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);transition:transform .45s cubic-bezier(.2,.9,.2,1);background:linear-gradient(180deg,#1A1D26,#0F1116);color:#EDEDEB;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.1);padding:10px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.4);max-height:88vh;overflow:auto}
-.sheet.on{transform:translate(-50%,0)}
-@media(min-width:781px){.sheet{bottom:50%;border-radius:28px;transform:translate(-50%,60%) scale(.96);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.2,1),opacity .3s}.sheet.on{transform:translate(-50%,50%) scale(1);opacity:1}}
+.sheet{position:fixed;z-index:81;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);visibility:hidden;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.2,1),visibility 0s .45s;background:linear-gradient(180deg,#1A1D26,#0F1116);color:#EDEDEB;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.1);padding:10px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.4);max-height:88vh;overflow:auto}
+.sheet.on{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,.9,.2,1),visibility 0s}
+@media(min-width:781px){.sheet{bottom:50%;border-radius:28px;transform:translate(-50%,60%) scale(.96);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.2,1),opacity .3s,visibility 0s .4s}.sheet.on{transform:translate(-50%,50%) scale(1);opacity:1;transition:transform .4s cubic-bezier(.2,.9,.2,1),opacity .3s,visibility 0s}}
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:4px auto 14px}
 .sheet h3{font:500 26px/1.2 "Inter Tight","IBM Plex Sans Thai",sans-serif;letter-spacing:-.02em}
 .sheet h3 em{font-style:normal;color:#E7C65A}
