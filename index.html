@@ -475,6 +475,48 @@ summary:focus{outline:none}summary:focus-visible{outline:2px solid var(--gold);o
 .pc>span.m,.pc>div{position:relative;z-index:1}
 .pc>span.m{align-self:flex-start;color:#fff!important}
 .ostrip img:first-child{object-position:50% 30%}
+/* สถานที่เทรน */
+#gym .gyhd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 40px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+#gym .gyhd .tag{grid-column:1/-1}
+#gym h2{font:500 clamp(34px,4.6vw,60px)/1.08 "Inter Tight","IBM Plex Sans Thai",sans-serif;letter-spacing:-.03em}
+#gym h2 em{font-style:normal;color:var(--goldt)}
+#gym .gyhd p{color:var(--muted);font-size:15.5px;line-height:1.7}
+.gyg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.gyshots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gyshots figure{position:relative;margin:0;border-radius:20px;overflow:hidden;cursor:zoom-in;box-shadow:0 14px 30px rgba(14,15,20,.16);min-height:380px}
+.gyshots figure:nth-child(even){margin-top:34px}
+.gyshots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.gyshots figure:hover img{transform:scale(1.06)}
+.gyshots figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:7px 10px;border-radius:12px;background:rgba(20,22,28,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12.5px;line-height:1.3}
+.gyinfo{border-radius:24px;padding:22px;background:radial-gradient(80% 60% at 100% 0%,rgba(231,198,90,.18),transparent 70%),linear-gradient(160deg,#1A1D26,#0F1116);color:#EDEDEB;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 44px rgba(14,15,20,.28)}
+.gytop{display:flex;align-items:center;gap:12px}
+.gytop img{width:58px;height:58px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;flex:none}
+.gytop b{display:block;font:600 20px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.gytop span{color:#A9ACB4;font-size:14px}
+.gynow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.gynow i{width:12px;height:12px;border-radius:50%;background:#888;flex:none;position:relative}
+.gynow.op i{background:#2ecc71}.gynow.op i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(46,204,113,.6);animation:ring 2s infinite}
+.gynow.cl i{background:#E5484D}
+.gynow b{display:block;font-weight:500}.gynow small{display:block;color:#A9ACB4;font-size:13px}
+.gyrow{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.gyrow>span{color:#E7C65A;font-size:13.5px}
+.gyrow p{font-size:14.5px;color:#D6D8DD}
+.gyt{width:100%;border-collapse:collapse;font-size:14px}
+.gyt td{padding:3px 0;color:#B9BCC4;font-variant-numeric:tabular-nums}
+.gyt td+td{text-align:right;font-family:"Inter Tight",sans-serif}
+.gyt tr.today td{color:#fff}.gyt tr.today td:first-child{color:#E7C65A}
+.gynote{font-size:13px;color:#A9ACB4;line-height:1.55}
+.gyacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.gyacts .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.25)}
+@media(max-width:1000px){.gyg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){
+  #gym .gyhd{grid-template-columns:minmax(0,1fr)}
+  .gyshots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px) 10px;scrollbar-width:none}
+  .gyshots::-webkit-scrollbar{display:none}
+  .gyshots figure{flex:0 0 64%;scroll-snap-align:center;min-height:300px;margin-top:0!important}
+}
+.gyt td{white-space:nowrap}
+@media(max-width:780px){.gyrow{grid-template-columns:minmax(0,1fr);gap:6px}.gyt td{font-size:13.5px}.gyt td+td{padding-left:10px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#121213">
@@ -497,6 +539,7 @@ summary:focus{outline:none}summary:focus-visible{outline:2px solid var(--gold);o
       <a class="lnk m" href="#pricing">ราคา</a>
       <a class="lnk m" href="#online">ออนไลน์</a>
       <a class="lnk m" href="#app">แอป</a>
+      <a class="lnk m" href="#gym">สถานที่</a>
       <a class="lnk m" href="#calc">คำนวณแคล</a>
       <a class="lnk m" href="#faq">คำถาม</a>
       <a class="btn" href="#contact">จองเทรน</a>
@@ -718,6 +761,37 @@ summary:focus{outline:none}summary:focus-visible{outline:2px solid var(--gold);o
   </div>
 </section>
 
+<section class="band" id="gym">
+  <div class="wrap">
+    <div class="gyhd">
+      <span class="m tag">สถานที่เทรน</span>
+      <h2>เทรนกันที่<br><em>Khailiam Gym</em></h2>
+      <p>ยิมใน อ.เมืองพัทลุง วิวกระจกรอบด้าน แสงธรรมชาติเต็มที่ มีลู่วิ่ง เครื่องเวทแบบแผ่น ดัมเบลครบทุกน้ำหนัก และมุมนั่งพัก ลูกเทรนคอร์สได้สมาชิกยิมฟรีตลอดอายุคอร์ส</p>
+    </div>
+    <div class="gyg">
+      <div class="gyshots" id="gyshots">
+        <figure><img src="gym-floor.jpg" alt="โซนฟรีเวทและชั้นวางดัมเบลใน Khailiam Gym" loading="lazy"><figcaption>ฟรีเวท · ดัมเบลครบ</figcaption></figure>
+        <figure><img src="gym-machines.jpg" alt="เครื่องเวทขาและเครื่องเล่นแบบแผ่นน้ำหนัก" loading="lazy"><figcaption>เครื่องเวทแบบแผ่น</figcaption></figure>
+        <figure><img src="gym-cardio.jpg" alt="แถวลู่วิ่งริมกระจก" loading="lazy"><figcaption>ลู่วิ่ง &amp; คาร์ดิโอ</figcaption></figure>
+        <figure><img src="gym-lounge.jpg" alt="มุมนั่งพักและที่ชั่งน้ำหนัก" loading="lazy"><figcaption>มุมนั่งพัก</figcaption></figure>
+      </div>
+      <aside class="gyinfo">
+        <div class="gytop"><img src="gym-logo.jpg" alt="โลโก้ Khailiam Gym"><div><b>Khailiam Gym</b><span>Phatthalung · พัทลุง</span></div></div>
+        <div class="gynow" id="gynow"><i></i><span><b>กำลังตรวจสอบเวลา…</b><small></small></span></div>
+        <div class="gyrow"><span>ที่อยู่</span><p>50/3 ต.คูหาสวรรค์ อ.เมืองพัทลุง จ.พัทลุง 93000</p></div>
+        <div class="gyrow"><span>เวลาเปิด</span>
+          <table class="gyt"><tr id="gywd"><td>จันทร์ – เสาร์</td><td>06:00–11:00</td><td>15:00–21:00</td></tr><tr id="gysu"><td>อาทิตย์</td><td>06:00–11:00</td><td>14:00–19:00</td></tr></table>
+        </div>
+        <p class="gynote">นัดเวลาเทรนกับโค้ชได้ในช่วงเวลาเปิดยิม โค้ชส่งตารางนัดทาง LINE ทุกวันอาทิตย์</p>
+        <div class="gyacts">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E0%B9%84%E0%B8%82%E0%B9%88%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%A1%E0%B8%A2%E0%B8%B4%E0%B8%A1+%E0%B8%9E%E0%B8%B1%E0%B8%97%E0%B8%A5%E0%B8%B8%E0%B8%87" target="_blank" rel="noopener">นำทางด้วย Google Maps</a>
+          <a class="btn ghost" href="https://www.facebook.com/share/1CZ3fqtHeN/" target="_blank" rel="noopener">เพจยิม</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section class="band dark" id="calc">
   <div class="wrap">
     <div class="head">
@@ -836,7 +910,7 @@ calc();
 </script>
 
 <div class="sprog" aria-hidden="true"></div>
-<nav class="fnav" aria-label="เมนูลัด"><a class="brand" href="#top">Coach Dream</a><a href="#programs">โปรแกรม</a><a href="#pricing">ราคา</a><a href="#online">ออนไลน์</a><a href="#app">แอป</a><a href="#faq">คำถาม</a><button type="button" class="bk" data-book>จองเทรน</button></nav>
+<nav class="fnav" aria-label="เมนูลัด"><a class="brand" href="#top">Coach Dream</a><a href="#programs">โปรแกรม</a><a href="#pricing">ราคา</a><a href="#online">ออนไลน์</a><a href="#app">แอป</a><a href="#gym">สถานที่</a><a href="#faq">คำถาม</a><button type="button" class="bk" data-book>จองเทรน</button></nav>
 <button type="button" class="fab" data-book aria-label="จองเทรนหรือถามโค้ช"><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>คุยกับโค้ช</button>
 <div class="ov"></div>
 <div class="sheet" id="book" role="dialog" aria-modal="true" aria-labelledby="bkh" aria-hidden="true">
@@ -927,6 +1001,21 @@ if('IntersectionObserver' in window&&ph){ new IntersectionObserver(function(es){
 show(0,1);
 })();
 
+</script>
+<script>
+/* สถานที่เทรน: เปิด/ปิดตอนนี้ + รูปขยาย */
+(function(){
+var H={wd:[[360,660],[900,1260]],su:[[360,660],[840,1140]]}, box=document.getElementById('gynow'); if(!box) return;
+function f(m){ return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2); }
+function upd(){ var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var g=function(t){ for(var i=0;i<p.length;i++) if(p[i].type===t) return p[i].value; }, d=g('weekday'), m=(+g('hour')%24)*60+(+g('minute')), k=d==='Sun'?'su':'wd', s=H[k];
+  document.getElementById('gywd').classList.toggle('today',k==='wd'); document.getElementById('gysu').classList.toggle('today',k==='su');
+  var o=null,n=null; s.forEach(function(x){ if(m>=x[0]&&m<x[1]) o=x; if(!n&&m<x[0]) n=x; });
+  box.className='gynow '+(o?'op':'cl'); box.querySelector('b').textContent=o?'ยิมเปิดอยู่ตอนนี้':'ยิมปิดอยู่ตอนนี้';
+  box.querySelector('small').textContent=o?'รอบนี้ปิด '+f(o[1])+' น.':(n?'เปิดอีกครั้งวันนี้ '+f(n[0])+' น.':'เปิดอีกครั้งพรุ่งนี้ 06:00 น.'); }
+upd(); setInterval(upd,60000);
+var lb=document.querySelector('.lb'); if(lb) [].forEach.call(document.querySelectorAll('.gyshots figure'),function(fg){ fg.addEventListener('click',function(){ var im=fg.querySelector('img'); lb.querySelector('img').src=im.src; lb.querySelector('p').textContent=im.alt; lb.classList.add('on'); document.body.style.overflow='hidden'; }); });
+})();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
 </body>
