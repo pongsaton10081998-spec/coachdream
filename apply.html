@@ -260,10 +260,7 @@ function field(fd){
   if(fd.type==='note'){ w.className='note'; w.textContent=fd.l; return w; }
   if(fd.type==='move'){ var m=fd.m, c=el('div','mv'+(D[fd.k]==='ทำได้'?' ok':D[fd.k]==='ทำไม่ได้'?' no':''));
     var hd=el('div','hd'); hd.appendChild(el('b',null,fd.n+'. '+m.name)); hd.appendChild(el('span',null,m.en)); c.appendChild(hd);
-    var v=el('div','vid'), u=m.clip||'', yt=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-    if(yt){ var f=el('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+yt[1]+'?rel=0&playsinline=1'; f.title='คลิปตัวอย่างท่า'+m.name; f.loading='lazy'; f.allow='encrypted-media; picture-in-picture'; f.allowFullscreen=true; v.appendChild(f); }
-    else if(u){ var vd=el('video'); vd.src=u; vd.controls=true; vd.playsInline=true; vd.preload='metadata'; vd.muted=true; vd.loop=true; vd.setAttribute('aria-label','คลิปตัวอย่างท่า'+m.name); v.appendChild(vd); }
-    else { v.className='vid empty'; v.textContent='คลิปตัวอย่างกำลังจะมา · ทำตามคำอธิบายด้านล่างได้เลย'; }
+    var v=el('div','vid'); v.id='vid_'+m.k; clipInto(v,m);
     c.appendChild(v); c.appendChild(el('p','test',m.test));
     c.appendChild(el('div','lb','ผ่านเมื่อทำได้ครบทุกข้อ')); var ul=el('ul'); m.checks.forEach(function(x){ ul.appendChild(el('li',null,x)); }); c.appendChild(ul);
     var bb=el('div','mvb'); bb.setAttribute('role','radiogroup'); bb.setAttribute('aria-label','ผลท่า'+m.name);
@@ -307,6 +304,22 @@ function field(fd){
     var hh=el('div','h'); hh.appendChild(el('span',null,fd.lo)); hh.appendChild(el('span',null,fd.hi)); g.appendChild(hh); w.appendChild(g);
   }
   return w;
+}
+// คลิปตัวอย่าง: รองรับ YouTube (รวม Shorts), Google Drive (แชร์ "ทุกคนที่มีลิงก์") และไฟล์ .mp4
+function clipInto(v,m){
+  v.textContent=''; v.className='vid'; var u=String(m.clip||'').trim();
+  var yt=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/), gd=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+  if(yt||gd){ var f=el('iframe'); f.src=yt?'https://www.youtube-nocookie.com/embed/'+yt[1]+'?rel=0&playsinline=1':'https://drive.google.com/file/d/'+gd[1]+'/preview'; f.title='คลิปตัวอย่างท่า'+m.name; f.loading='lazy'; f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; v.appendChild(f); }
+  else if(/^https?:\/\/|^[\w\/.-]+\.(mp4|webm|mov)$/i.test(u)){ var vd=el('video'); vd.src=u; vd.controls=true; vd.playsInline=true; vd.preload='metadata'; vd.muted=true; vd.loop=true; vd.setAttribute('aria-label','คลิปตัวอย่างท่า'+m.name); v.appendChild(vd); }
+  else { v.className='vid empty'; v.textContent='คลิปตัวอย่างกำลังจะมา · ทำตามคำอธิบายด้านล่างได้เลย'; }
+}
+// ดึงลิงก์คลิปจากแท็บ "คลิปตัวอย่าง" ในชีต (ผ่าน Apps Script) · แก้ลิงก์ในชีตได้เลย ไม่ต้องแก้เว็บ
+function loadClips(){
+  if(!API_URL||API_URL.indexOf('__')===0||!window.fetch) return;
+  fetch(API_URL+(API_URL.indexOf('?')<0?'?':'&')+'fn=clips').then(function(r){ return r.json(); }).then(function(j){
+    if(!j||!j.ok||!j.clips) return;
+    MOVES.forEach(function(m){ var c=j.clips[m.k]; if(!c) return; m.clip=c.url||m.clip; if(c.test) m.test=c.test; var v=$('vid_'+m.k); if(v){ clipInto(v,m); var t=v.parentNode.querySelector('.test'); if(t&&c.test) t.textContent=c.test; } });
+  }).catch(function(){});
 }
 function build(){
   var box=$('steps'); box.textContent='';
@@ -374,7 +387,7 @@ $('next').onclick=function(){ if(!check(CUR)) return; if(CUR<SC.steps.length-1) 
 $('prev').onclick=function(){ if(CUR>0) show(CUR-1,true); };
 $('form').addEventListener('submit',function(e){ e.preventDefault(); $('next').click(); });
 $('form').addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){ e.preventDefault(); $('next').click(); } });
-build(); show(0,false); if(Object.keys(D).length>1) $('saved').textContent='มีคำตอบที่กรอกค้างไว้ ทำต่อได้เลย';
+build(); show(0,false); loadClips(); if(Object.keys(D).length>1) $('saved').textContent='มีคำตอบที่กรอกค้างไว้ ทำต่อได้เลย';
 </script>
 </body>
 </html>
