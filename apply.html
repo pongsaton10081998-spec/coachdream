@@ -83,6 +83,30 @@ input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,in
 .small{font-size:13px;color:var(--mut)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .saved{font-size:12.5px;color:var(--mut);text-align:center;margin-top:12px}
+.mv{border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
+.mv.ok{border-color:#1F7A4D}.mv.no{border-color:#C7802A}
+.mv .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mv .hd b{font-size:17px}.mv .hd span{font:600 12px Inter,sans-serif;letter-spacing:.08em;color:var(--goldt)}
+.mv .vid{margin-top:10px;border-radius:16px;overflow:hidden;background:#0E0F14;aspect-ratio:9/12;max-height:420px;display:grid;place-items:center;color:#C9CCD3;font-size:13.5px;text-align:center}
+.mv .vid iframe,.mv .vid video{width:100%;height:100%;border:0;display:block;object-fit:contain;background:#0E0F14}
+.mv .vid.empty{aspect-ratio:auto;padding:18px 14px;background:#F5F6F8;color:var(--mut)}
+.mv .test{margin:12px 0 6px;font-size:14.5px}
+.mv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mv li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#3D4250}
+.mv li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:6px;background:#F7F1DF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A5C0C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.mvb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mvb button{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;padding:6px 10px;line-height:1.3}
+.mvb button small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.mvb button.on.y{background:#1F7A4D;border-color:#1F7A4D;color:#fff}.mvb button.on.n{background:#C7802A;border-color:#C7802A;color:#fff}
+.mvb button.on small{color:rgba(255,255,255,.85)}
+.mv .pain{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--mut)}
+.mv .pain .chip{min-height:38px;padding:6px 14px;font-size:14px}
+.f.bad .mv,.mv.bad{border-color:#B3261E;background:#FFF6F5}
+.res{display:flex;flex-direction:column;gap:6px;text-align:left;margin:16px 0;background:#F5F6F8;border-radius:18px;padding:14px 16px}
+.res .sc{font-weight:800;font-size:18px;margin-bottom:4px}
+.res div{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.res .y{color:#1F7A4D;font-weight:700}.res .n{color:#A0611A;font-weight:700}
+.line.alt{background:#fff;color:#00873C;border:1.5px solid #00873C;margin-top:10px}
 @media(min-width:700px){.top{padding-top:34px;padding-bottom:72px}.top h1{font-size:34px}.card{padding:30px 30px}}
 </style>
 </head>
@@ -113,6 +137,16 @@ var LINE_ID = '@262hshjd';
 var FORM = 'all';
 
 var Q = new URLSearchParams(location.search); if (Q.get('api')) API_URL = Q.get('api');
+// ── ประเมินท่าด้วยตัวเอง 5 ท่า · ใส่ลิงก์คลิปตัวอย่างที่ clip (YouTube หรือไฟล์ .mp4 ใน repo) ──
+var MOVES=[
+ {k:'mv_squat',name:'สควอต',en:'SQUAT',clip:'',test:'ยืนเท้ากว้างเท่าไหล่ มือประสานไว้หน้าอก ย่อลงช้าๆ แล้วลุกขึ้น ทำ 5 ครั้ง',checks:['ย่อลงจนต้นขาขนานพื้น','ส้นเท้าติดพื้นตลอด','เข่าไม่บีบเข้าหากัน','หลังตรง ไม่ก้มตัวมาก']},
+ {k:'mv_hinge',name:'พับสะโพก',en:'HIP HINGE',clip:'',test:'ถือไม้กวาดแนบหลังให้แตะหัว กลางหลัง และก้นกบ แล้วดันสะโพกไปด้านหลัง ก้มตัวลงช้าๆ ทำ 5 ครั้ง',checks:['ไม้แตะครบ 3 จุดตลอด','เข่างอเล็กน้อย ไม่ย่อเป็นสควอต','รู้สึกตึงต้นขาด้านหลัง']},
+ {k:'mv_push',name:'วิดพื้น',en:'PUSH-UP',clip:'',test:'วิดพื้น 5 ครั้ง ถ้ายังไม่ไหวคุกเข่าทำได้',checks:['ลำตัวตรงตั้งแต่หัวถึงเข่าหรือส้นเท้า','สะโพกไม่ตก ไม่โด่ง','ลงจนอกเกือบแตะพื้น']},
+ {k:'mv_row',name:'ดึงศอกไปข้างหลัง',en:'ROW',clip:'',test:'ถือขวดน้ำสองมือ ก้มตัวประมาณ 45° หลังตรง ดึงศอกไปข้างหลังแล้วบีบสะบัก ทำ 5 ครั้ง',checks:['หลังตรง ไม่งอ','ไหล่ไม่ยกขึ้นหาหู','บีบสะบักเข้าหากันได้']},
+ {k:'mv_reach',name:'ยกแขนเหนือศีรษะ',en:'OVERHEAD REACH',clip:'',test:'ยืนพิงผนัง ส้นเท้าห่างผนัง 1 ฝ่ามือ แล้วยกแขนตรงขึ้นเหนือศีรษะ ทำ 5 ครั้ง',checks:['หลังมือหรือนิ้วโป้งแตะผนังได้','หลังล่างไม่แอ่นออกจากผนัง','ไม่เจ็บไหล่']}
+];
+var MOVE_STEP={t:'ประเมินท่าด้วยตัวเอง', s:'ดูคลิปตัวอย่าง ลองทำตาม แล้วเลือกผลตามจริง ไม่ต้องถ่ายคลิปส่ง ไม่มีถูกหรือผิด โค้ชใช้ผลนี้เลือกท่าเริ่มต้นให้เหมาะกับคุณ', f:[
+  {type:'note',l:'ทำในที่โล่ง ใส่รองเท้าหรือเท้าเปล่าบนพื้นไม่ลื่น ถ้าเจ็บระหว่างทำให้หยุดทันที แล้วเลือก "ทำไม่ได้"'}].concat(MOVES.map(function(m,i){ return {k:m.k,type:'move',req:1,m:m,n:i+1,l:'ท่า'+m.name}; }))};
 var SCHEMA = {
  all: { fn:'submitAll', send:'ส่งใบสมัคร', steps:[
   {t:'ข้อมูลพื้นฐาน', s:'โค้ชใช้ข้อมูลนี้วางโปรแกรมและแผนอาหารที่เหมาะกับคุณ', f:[
@@ -128,6 +162,7 @@ var SCHEMA = {
     {k:'equip',l:'เล่นที่ไหน มีอุปกรณ์อะไร',type:'opts',o:[['ยิม อุปกรณ์ครบ',''],['บ้าน มีดัมเบล / ยางยืด',''],['บ้าน ไม่มีอุปกรณ์','']]},
     {k:'days',l:'เล่นได้กี่วันต่อสัปดาห์',type:'chips',o:['1','2','3','4','5','6'],sfx:' วัน'},
     {k:'train',l:'เล่นเวทช่วงไหน และกินอะไรก่อน/หลังเล่น',h:'ถ้ายังไม่เคยเล่น เว้นว่างได้',type:'text'}]},
+  MOVE_STEP,
   {t:'สุขภาพ', s:'ข้อมูลนี้เห็นเฉพาะโค้ช ถ้าไม่มี เว้นว่างได้', f:[
     {k:'disease',l:'โรคประจำตัว',h:'เช่น เบาหวาน ความดัน ไขมันในเลือดสูง โรคไต โรคกระเพาะ ไทรอยด์',type:'text'},
     {k:'meds',l:'ยาหรือการรักษาที่ทำอยู่ประจำ',type:'text'},
@@ -172,6 +207,7 @@ var SCHEMA = {
     {k:'exp',l:'เคยเล่นเวทมานานแค่ไหน',type:'chips',o:['ไม่เคยเล่น','น้อยกว่า 6 เดือน','6 เดือน – 2 ปี','มากกว่า 2 ปี']},
     {k:'equip',l:'เล่นที่ไหน มีอุปกรณ์อะไร',type:'opts',o:[['ยิม อุปกรณ์ครบ',''],['บ้าน มีดัมเบล / ยางยืด',''],['บ้าน ไม่มีอุปกรณ์','']]},
     {k:'days',l:'เล่นได้กี่วันต่อสัปดาห์',type:'chips',o:['1','2','3','4','5','6'],sfx:' วัน'}]},
+  MOVE_STEP,
   {t:'สุขภาพ', s:'ข้อมูลนี้เห็นเฉพาะโค้ช', f:[
     {k:'health',l:'โรคประจำตัว หรือยาที่ใช้อยู่',h:'ถ้าไม่มี เว้นว่างได้',type:'area'},
     {k:'injury',l:'อาการเจ็บ หรือเคยบาดเจ็บตรงไหน',h:'เช่น เคยเจ็บเข่าขวา ปวดหลังล่างเวลานั่งนาน',type:'area'},
@@ -222,6 +258,24 @@ function save(){ $('err').textContent=''; try { localStorage.setItem(KEY, JSON.s
 function field(fd){
   var w=el('div','f'); if(fd.k) w.dataset.k=fd.k;
   if(fd.type==='note'){ w.className='note'; w.textContent=fd.l; return w; }
+  if(fd.type==='move'){ var m=fd.m, c=el('div','mv'+(D[fd.k]==='ทำได้'?' ok':D[fd.k]==='ทำไม่ได้'?' no':''));
+    var hd=el('div','hd'); hd.appendChild(el('b',null,fd.n+'. '+m.name)); hd.appendChild(el('span',null,m.en)); c.appendChild(hd);
+    var v=el('div','vid'), u=m.clip||'', yt=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+    if(yt){ var f=el('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+yt[1]+'?rel=0&playsinline=1'; f.title='คลิปตัวอย่างท่า'+m.name; f.loading='lazy'; f.allow='encrypted-media; picture-in-picture'; f.allowFullscreen=true; v.appendChild(f); }
+    else if(u){ var vd=el('video'); vd.src=u; vd.controls=true; vd.playsInline=true; vd.preload='metadata'; vd.muted=true; vd.loop=true; vd.setAttribute('aria-label','คลิปตัวอย่างท่า'+m.name); v.appendChild(vd); }
+    else { v.className='vid empty'; v.textContent='คลิปตัวอย่างกำลังจะมา · ทำตามคำอธิบายด้านล่างได้เลย'; }
+    c.appendChild(v); c.appendChild(el('p','test',m.test));
+    c.appendChild(el('div','lb','ผ่านเมื่อทำได้ครบทุกข้อ')); var ul=el('ul'); m.checks.forEach(function(x){ ul.appendChild(el('li',null,x)); }); c.appendChild(ul);
+    var bb=el('div','mvb'); bb.setAttribute('role','radiogroup'); bb.setAttribute('aria-label','ผลท่า'+m.name);
+    [['ทำได้','y','ครบทุกข้อ'],['ทำไม่ได้','n','หรือไม่ครบ / เจ็บ']].forEach(function(o){ var b=el('button',o[1]+(D[fd.k]===o[0]?' on':'')); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',D[fd.k]===o[0]?'true':'false');
+      b.appendChild(document.createTextNode(o[0])); b.appendChild(el('small',null,o[2]));
+      b.onclick=function(){ D[fd.k]=o[0]; save(); w.classList.remove('bad'); bb.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-checked','false'); }); b.classList.add('on'); b.setAttribute('aria-checked','true'); c.classList.toggle('ok',o[0]==='ทำได้'); c.classList.toggle('no',o[0]==='ทำไม่ได้'); };
+      bb.appendChild(b); }); c.appendChild(bb);
+    var pk=fd.k+'_pain', pn=el('div','pain'); pn.appendChild(el('span',null,'ระหว่างทำ:'));
+    ['ไม่เจ็บ','ตึงนิดหน่อย','เจ็บ'].forEach(function(o){ var b=el('button','chip'+(D[pk]===o?' on':''),o); b.type='button'; b.setAttribute('aria-pressed',D[pk]===o?'true':'false');
+      b.onclick=function(){ D[pk]=(D[pk]===o?'':o); save(); pn.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); }); if(D[pk]){ b.classList.add('on'); b.setAttribute('aria-pressed','true'); } };
+      pn.appendChild(b); }); c.appendChild(pn);
+    w.appendChild(c); return w; }
   if(fd.type==='agree'){ var a=el('label','agree'); var c=el('input'); c.type='checkbox'; c.checked=!!D[fd.k]; c.onchange=function(){ D[fd.k]=c.checked; save(); w.classList.remove('bad'); }; a.appendChild(c); a.appendChild(el('span',null,fd.l)); w.appendChild(a); return w; }
   var id='f_'+fd.k, lb=el(fd.type==='chips'||fd.type==='opts'||fd.type==='range'?'div':'label',fd.type==='chips'||fd.type==='opts'||fd.type==='range'?'lb':null);
   if(lb.tagName==='LABEL') lb.htmlFor=id;
@@ -273,12 +327,15 @@ function check(i){
   var bad=null;
   SC.steps[i].f.forEach(function(fd){ (fd.row||[fd]).forEach(function(x){ if(!x.req) return; var v=D[x.k]; var ok=x.type==='agree'?!!v:String(v||'').trim()!=='';
     var w=document.querySelector('.step.on .f[data-k="'+x.k+'"]'); if(w) w.classList.toggle('bad',!ok); if(!ok&&!bad) bad=x; }); });
-  if(bad){ $('err').textContent=bad.type==='agree'?'กรุณาติ๊กยืนยันก่อนส่ง':'กรุณากรอก "'+bad.l+'"'; var e=document.querySelector('.f.bad input,.f.bad textarea'); if(e) e.focus(); return false; }
+  if(bad){ $('err').textContent=bad.type==='agree'?'กรุณาติ๊กยืนยันก่อนส่ง':bad.type==='move'?'กรุณาเลือกผล "'+bad.l+'" ว่าทำได้หรือทำไม่ได้':'กรุณากรอก "'+bad.l+'"'; var e=document.querySelector('.f.bad input,.f.bad textarea'); if(e) e.focus(); return false; }
   return true;
 }
+function assessSum(d){ if(!d.mv_squat&&!d.mv_reach) return null; var ok=0, rows=MOVES.map(function(m){ var r=d[m.k]||'-'; if(r==='ทำได้') ok++; var p=d[m.k+'_pain']; return {m:m,r:r,p:p}; });
+  return {ok:ok,rows:rows,text:'ผลประเมินท่า '+ok+'/5 · '+rows.map(function(x){ return x.m.name+' '+(x.r==='ทำได้'?'✓':'✗')+(x.p&&x.p!=='ไม่เจ็บ'?' ('+x.p+')':''); }).join(' · ')}; }
 function submit(){
   var btn=$('next'); btn.disabled=true; btn.textContent='กำลังส่ง...';
   var d={}; Object.keys(D).forEach(function(k){ if(k.charAt(0)!=='_') d[k]=D[k]; });
+  var as=assessSum(d); if(as) d.assess=as.text;
   var hp=document.querySelector('[name=website]'); if(hp&&hp.value) d.website=hp.value;
   if(!API_URL||API_URL.indexOf('__')===0){ fail('ระบบยังไม่ได้ตั้งค่าลิงก์ ทักโค้ชใน LINE '+LINE_ID+' ได้เลยครับ'); return; }
   var ac=('AbortController' in window)?new AbortController():null, to=setTimeout(function(){ if(ac) ac.abort(); },25000);
@@ -295,10 +352,16 @@ function done(d){
   var ok=el('div','ok'); ok.innerHTML='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; b.appendChild(ok);
   var line='https://line.me/R/oaMessage/'+LINE_ID+'/?'+encodeURIComponent('สมัครแล้ว');
   if(FORM==='apply'||FORM==='all'){
+    var as=assessSum(d);
     b.appendChild(el('h2',null,'ส่งใบสมัครแล้ว'));
-    b.appendChild(el('p',null,'ขอบคุณครับ คุณ'+(d.nick||'')+' ขั้นต่อไปมีแค่นี้'));
-    var st=el('div','steps'); [['ส่งคำว่า "สมัครแล้ว" ใน LINE '+LINE_ID],[FORM==='all'?'รับคู่มือถ่ายคลิป 5 ท่า ภายใน 24 ชั่วโมง':'รับคู่มือถ่ายคลิป 5 ท่า และแบบสอบถามอาหาร ภายใน 24 ชั่วโมง'],['โค้ชดูคลิปแล้วแจ้งผลกับวิธีชำระเงิน · ยังไม่ต้องโอนตอนนี้']].forEach(function(x,i){ var r=el('div'); r.appendChild(el('b',null,String(i+1))); r.appendChild(el('span',null,x[0])); st.appendChild(r); }); b.appendChild(st);
+    b.appendChild(el('p',null,'ขอบคุณครับ คุณ'+(d.nick||'')+' นี่คือผลประเมินท่าของคุณ'));
+    if(as){ var rs=el('div','res'); rs.appendChild(el('div','sc','ทำได้ '+as.ok+' จาก 5 ท่า'));
+      as.rows.forEach(function(x){ var r=el('div'); r.appendChild(el('span',null,x.m.name+(x.p&&x.p!=='ไม่เจ็บ'?' · '+x.p:''))); r.appendChild(el('span',x.r==='ทำได้'?'y':'n',x.r)); rs.appendChild(r); }); b.appendChild(rs);
+      b.appendChild(el('p','small',as.ok===5?'พื้นฐานดีมาก โค้ชจะเริ่มโปรแกรมได้เต็มที่ตั้งแต่สัปดาห์แรก':'ท่าที่ยังทำไม่ได้ไม่เป็นไรครับ โค้ชจะเริ่มจากท่าที่ง่ายกว่าและฝึกให้ทำได้ระหว่างคอร์ส'));
+      line='https://line.me/R/oaMessage/'+LINE_ID+'/?'+encodeURIComponent('สมัครแล้ว\n'+as.text); }
+    var st=el('div','steps'); [['ส่งคำว่า "สมัครแล้ว" ใน LINE '+LINE_ID+' (ผลประเมินแนบไปให้อัตโนมัติ)'],['ปรึกษาโค้ชเรื่องผลประเมินหรือท่าที่ทำไม่ได้ ถามได้เลยใน LINE'],['โค้ชตอบภายใน 24 ชั่วโมง พร้อมแนวทางโปรแกรมและวิธีชำระเงิน · ยังไม่ต้องโอนตอนนี้']].forEach(function(x,i){ var r=el('div'); r.appendChild(el('b',null,String(i+1))); r.appendChild(el('span',null,x[0])); st.appendChild(r); }); b.appendChild(st);
     var a=el('a','line','เปิด LINE แล้วส่ง "สมัครแล้ว"'); a.href=line; b.appendChild(a);
+    var q=el('a','line alt','ปรึกษาโค้ชเรื่องผลประเมิน'); q.href='https://line.me/R/oaMessage/'+LINE_ID+'/?'+encodeURIComponent('อยากปรึกษาผลประเมินท่าครับ/ค่ะ'+(as?'\n'+as.text:'')); b.appendChild(el('br')); b.appendChild(q);
   } else {
     b.appendChild(el('h2',null,'ส่งแบบสอบถามแล้ว'));
     b.appendChild(el('p',null,'ขอบคุณครับ โค้ชจะใช้คำตอบนี้วางคำแนะนำอาหาร และใส่ไว้ในแอปของคุณภายใน 24 ชั่วโมง'));
